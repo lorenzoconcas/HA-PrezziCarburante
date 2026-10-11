@@ -1,0 +1,32 @@
+search_nearby:
+  name: Cerca distributori vicini
+  description: Cerca i distributori più vicini solo quando questo servizio viene richiamato.
+  fields:
+    location_entity:
+      name: Entità posizione
+      required: true
+      selector:
+        entity: {}
+    fuel:
+      name: Carburante
+      required: true
+      selector:
+        select:
+          options:
+            - benzina
+            - gasolio
+    radius:
+      name: Raggio
+      selector:
+        number:
+          min: 1
+          max: 50
+          unit_of_measurement: km
+          mode: box
+    results:
+      name: Numero risultati
+      selector:
+        number:
+          min: 1
+          max: 5
+          mode: box

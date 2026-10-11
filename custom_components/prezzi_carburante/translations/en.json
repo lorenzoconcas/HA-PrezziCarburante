@@ -1,0 +1,68 @@
+{
+  "config": {
+    "title": "Prezzi Carburante Italia",
+    "step": {
+      "user": {
+        "title": "Collega l'API prezzi carburante",
+        "description": "Collega l'API pubblica, poi gestisci le stazioni dalle opzioni dell'integrazione.",
+        "data": {"api_url": "URL API"}
+      }
+    },
+    "abort": {"single_instance_allowed": "L'integrazione è già configurata."}
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gestisci distributori",
+        "menu_options": {
+          "add_station": "Aggiungi un distributore",
+          "remove_station": "Rimuovi un distributore"
+        }
+      },
+      "add_station": {
+        "title": "Aggiungi un distributore",
+        "description": "Inserisci un CAP per ricavare la posizione automaticamente, oppure usa le coordinate. Il CAP viene geocodificato con Nominatim; dati © OpenStreetMap contributors.",
+        "data": {
+          "station_name": "Nome, gestore o indirizzo da cercare",
+          "fuel": "Carburante",
+          "postal_code": "CAP (facoltativo)",
+          "latitude": "Latitudine",
+          "longitude": "Longitudine",
+          "radius": "Raggio di ricerca (km)"
+        }
+      },
+      "remove_station": {
+        "title": "Rimuovi un distributore",
+        "description": "La rimozione elimina anche il sensore del distributore selezionato.",
+        "data": {
+          "station_to_remove": "Distributore da rimuovere"
+        }
+      },
+      "choose_station": {
+        "title": "Scegli il distributore",
+        "description": "La ricerca ha trovato più distributori compatibili. Seleziona quello corretto verificando indirizzo e gestore.",
+        "data": {
+          "selected_station": "Distributore"
+        }
+      },
+      "choose_location": {
+        "title": "Scegli la località del CAP",
+        "description": "Nominatim ha trovato più località per questo CAP. Scegli quella corretta. Dati © OpenStreetMap contributors.",
+        "data": {
+          "selected_location": "Località"
+        }
+      }
+    },
+    "abort": {
+      "no_stations": "Non ci sono distributori configurati da rimuovere."
+    },
+    "error": {
+      "cannot_connect": "Connessione a Nominatim o all'API carburanti fallita, oppure risposta non valida. Consulta i log Home Assistant per il dettaglio.",
+      "station_not_found": "L'API risponde, ma non ha restituito una stazione corrispondente. Verifica nome, CAP o coordinate, oppure aumenta il raggio.",
+      "invalid_postal_code": "Inserisci un CAP italiano di 5 cifre.",
+      "postal_code_not_found": "Nominatim non ha trovato una località per questo CAP.",
+      "location_required": "Inserisci un CAP oppure entrambe le coordinate.",
+      "already_configured": "Questo distributore e carburante sono già configurati."
+    }
+  }
+}
