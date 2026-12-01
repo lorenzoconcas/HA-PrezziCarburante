@@ -1,12 +1,22 @@
 {
   "domain": "prezzi_carburante",
   "name": "Prezzi Carburante Italia",
-  "codeowners": [],
+  "codeowners": [
+    "@lorenzoconcas"
+  ],
   "config_flow": true,
   "single_config_entry": true,
-  "documentation": "https://github.com/dstmrk/prezzi-carburante",
+  "dependencies": [
+    "http",
+    "frontend"
+  ],
+  "after_dependencies": [
+    "lovelace"
+  ],
+  "documentation": "https://github.com/lorenzoconcas/HA-PrezziCarburante",
+  "issue_tracker": "https://github.com/lorenzoconcas/HA-PrezziCarburante/issues",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "requirements": [],
-  "version": "1.0.14"
+  "version": "1.1.0"
 }

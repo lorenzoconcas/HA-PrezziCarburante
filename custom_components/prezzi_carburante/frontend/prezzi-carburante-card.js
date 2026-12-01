@@ -81,9 +81,11 @@ class PrezziCarburanteCard extends HTMLElement {
   }
 }
 
-customElements.define("prezzi-carburante-card", PrezziCarburanteCard);
+if (!customElements.get("prezzi-carburante-card")) {
+  customElements.define("prezzi-carburante-card", PrezziCarburanteCard);
+}
 window.customCards = window.customCards || [];
-window.customCards.push({
+if (!window.customCards.some((c) => c.type === "prezzi-carburante-card")) window.customCards.push({
   type: "prezzi-carburante-card",
   name: "Prezzi Carburante: vicini",
   description: "Cerca su richiesta i distributori più vicini.",

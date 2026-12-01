@@ -1,6 +1,7 @@
 """Constants for Prezzi Carburante."""
 
 DOMAIN = "prezzi_carburante"
+VERSION = "1.1.0"
 DEFAULT_API_URL = "https://prezzi-carburante.onrender.com"
 CONF_API_URL = "api_url"
 CONF_STATION_ID = "station_id"

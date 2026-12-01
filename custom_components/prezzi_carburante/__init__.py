@@ -7,6 +7,7 @@ from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .frontend import async_register_frontend
 from .api import PrezziCarburanteApi, PrezziCarburanteApiError
 from .const import (
     CONF_API_URL,
@@ -23,6 +24,7 @@ from .const import (
     DOMAIN,
     PLATFORMS,
     SERVICE_SEARCH_NEARBY,
+    VERSION,
 )
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -73,6 +75,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up a selected fuel station."""
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = entry.data
+    await async_register_frontend(hass, VERSION)
     entry.async_on_unload(entry.add_update_listener(_async_entry_updated))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 

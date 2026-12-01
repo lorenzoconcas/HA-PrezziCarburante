@@ -5,13 +5,27 @@ Integrazione custom per Home Assistant, basata sull'API pubblica descritta in
 
 La ricerca di una stazione accetta un CAP italiano tramite Nominatim; le coordinate sono richieste solo se il CAP non viene specificato. La geocodifica è inviata su richiesta, memorizzata in cache e attribuita a © OpenStreetMap contributors. L'istanza pubblica è soggetta alla [policy d'uso di Nominatim](https://operations.osmfoundation.org/policies/nominatim/).
 
-## Installazione manuale
+## Installazione
 
-1. Copia `custom_components/prezzi_carburante` in `<config>/custom_components/`.
-2. Copia `www/prezzi-carburante-card.js` in `<config>/www/`.
-3. Riavvia Home Assistant e aggiungi **Prezzi Carburante Italia** da Impostazioni → Dispositivi e servizi.
-4. Apri le opzioni dell'integrazione e scegli **Aggiungi un distributore** o **Rimuovi un distributore**. Per aggiungerne uno, inserisci nome e carburante, poi un CAP italiano oppure latitudine e longitudine. Il CAP viene risolto su Nominatim solo quando invii il modulo; se restituisce più località, scegli quella corretta. Se la ricerca trova più distributori compatibili, scegli dall'elenco verificando indirizzo, gestore, distanza e ID. Geocodifica © OpenStreetMap contributors.
-5. Registra la risorsa Lovelace `/local/prezzi-carburante-card.js` come tipo **Modulo JavaScript**. Poi aggiungi una scheda manuale:
+**HACS** (consigliata): Integrazioni → menu in alto a destra → *Repository personalizzati* →
+`https://github.com/lorenzoconcas/HA-PrezziCarburante`, categoria *Integrazione*. Scarica
+**Prezzi Carburante Italia** e riavvia Home Assistant.
+
+**Manuale**: copia `custom_components/prezzi_carburante` in `<config>/custom_components/`
+e riavvia Home Assistant.
+
+Poi aggiungi **Prezzi Carburante Italia** da Impostazioni → Dispositivi e servizi.
+La scheda Lovelace è inclusa nell'integrazione e si registra da sola: non serve copiare
+file in `www/` né creare risorse a mano.
+
+> Aggiornando da una versione precedente a 1.1.0, l'integrazione rimuove da sola la vecchia
+> risorsa `/local/prezzi-carburante-card.js`. Il file in `www/` non serve più e si può
+> cancellare.
+
+## Configurazione
+
+1. Apri le opzioni dell'integrazione e scegli **Aggiungi un distributore** o **Rimuovi un distributore**. Per aggiungerne uno, inserisci nome e carburante, poi un CAP italiano oppure latitudine e longitudine. Il CAP viene risolto su Nominatim solo quando invii il modulo; se restituisce più località, scegli quella corretta. Se la ricerca trova più distributori compatibili, scegli dall'elenco verificando indirizzo, gestore, distanza e ID. Geocodifica © OpenStreetMap contributors.
+2. Aggiungi una scheda manuale:
 
 ```yaml
 type: custom:prezzi-carburante-card
